@@ -21,6 +21,17 @@
                     <li>@Html.ActionLink("Home", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</li>
                     <li>@Html.ActionLink("About", "About", "Home", new { area = "" }, new { @class = "nav-link" })</li>
                     <li>@Html.ActionLink("Contact", "Contact", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Clients
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="navbarDropdown">
+                            <li>@Html.ActionLink("All clients","Index", "Clients", new { area = "" }, new { @class = "dropdown-item" })</li>
+                            <li>@Html.ActionLink("Add client", "Index", "AddClient", new { area = "" }, new { @class = "dropdown-item" })</li>
+                        </ul>
+                    </li>
+
                 </ul>
             </div>
         </div>
