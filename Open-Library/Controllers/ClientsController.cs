@@ -13,5 +13,11 @@ namespace Open_Library.Controllers
         {
             return View();
         }
+
+        // POST: Clients
+        public ActionResult Add()
+        {
+            return View();
+        }
     }
 }
