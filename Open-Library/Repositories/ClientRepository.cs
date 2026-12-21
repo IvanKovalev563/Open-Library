@@ -1,0 +1,27 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Configuration;
+using Dapper;
+using Npgsql;
+using Open_Library.Models;
+
+namespace Open_Library.Repositories
+{
+
+    public class ClientRepository
+    {
+        public static List<Client> GetClients()
+        {
+            var connectionString = ConfigurationManager.ConnectionStrings["OpenLibrary"].ConnectionString;
+            using (var db = new NpgsqlConnection(connectionString))
+            {
+                var clients = db.Query<Client>(
+                    "SELECT * FROM clients"
+                    ).ToList();
+                return clients;
+            }
+        }
+    }
+}
