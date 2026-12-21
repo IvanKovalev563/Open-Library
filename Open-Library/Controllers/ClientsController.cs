@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Open_Library.Repositories;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -11,6 +12,7 @@ namespace Open_Library.Controllers
         // GET: Clients
         public ActionResult Index()
         {
+            ViewBag.clients = ClientRepository.GetClients();
             return View();
         }
 

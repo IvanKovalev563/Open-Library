@@ -4,4 +4,25 @@
 }
 <main>
     <h1>@ViewBag.Title</h1>
+
+    <table>
+        <tr>
+            <th>Id</th>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Created At</th>
+        </tr>
+        <tbody>
+            @foreach (var client in ViewBag.clients)
+            {
+                <tr>
+                    <td>@client.Id</td>
+                    <td>@client.FullName</td>
+                    <td>@client.Email</td>
+                    <td>@client.Phone</td>
+                    <td>@client.CreatedAt</td>
+                </tr>
+            }
+    </table>
 </main>
