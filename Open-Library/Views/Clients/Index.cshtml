@@ -4,8 +4,8 @@
 }
 <main>
     <h1>@ViewBag.Title</h1>
-
-    <table>
+    <button id="btnAddClient" type="button" class="btn btn-primary">Add Client</button>
+    <table style="width:stretch" class="table">
         <tr>
             <th>Id</th>
             <th>Full Name</th>
@@ -25,4 +25,16 @@
                 </tr>
             }
     </table>
+
+
 </main>
+
+@section scripts {
+    <script>
+    $(function () {
+        $("#btnAddClient").on("click", function () {
+            window.location.href = '@Url.Action("Add", "Clients")'
+        });
+    })
+    </script>
+}
