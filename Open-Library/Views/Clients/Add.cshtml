@@ -1,8 +1,28 @@
-﻿
+﻿@model Open_Library.Models.Client
 @{
     ViewBag.Title = "Add";
 }
 
 <main>
-    <h1>@ViewBag.Title</h1>
+    <h2>@ViewBag.Title</h2>
+
+    @using (Html.BeginForm("Add", "Clients", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="field" style="margin-bottom:10px; margin-top:10px;">
+            @Html.LabelFor(model => model.FullName)
+            @Html.TextBoxFor(model => model.FullName, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.FullName, "", new { @class = "text-danger" })
+
+            @Html.LabelFor(model => model.Phone)
+            @Html.TextBoxFor(model => model.Phone, new { @class = "form-control" })
+
+            @Html.LabelFor(model => model.Email)
+            @Html.TextBoxFor(model => model.Email, new { @class = "form-control" })
+        </div>
+
+        <button type="submit" class="btn btn-outline-primary">Save</button>
+    }
 </main>
