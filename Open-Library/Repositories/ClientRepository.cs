@@ -23,5 +23,17 @@ namespace Open_Library.Repositories
                 return clients;
             }
         }
+
+        public static void AddClient(string FullName, string Phone, string Email)
+        {
+            var connectionString = ConfigurationManager.ConnectionStrings["OpenLibrary"].ConnectionString;
+            using (var db = new NpgsqlConnection(connectionString))
+            {
+                db.Execute(
+                    "INSERT INTO clients (full_name, phone, email) VALUES (@FullName, @Phone, @Email)",
+                    new { FullName = FullName, Phone = Phone, Email = Email }
+                );
+            }
+        }
     }
 }

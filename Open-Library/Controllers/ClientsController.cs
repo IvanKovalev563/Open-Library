@@ -16,9 +16,21 @@ namespace Open_Library.Controllers
             return View();
         }
 
-        // POST: Clients
+        [HttpGet]
         public ActionResult Add()
         {
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Add(string FullName, string Phone, string Email)
+        {
+            if (ModelState.IsValid)
+            {
+                ClientRepository.AddClient(FullName, Phone, Email);
+                return RedirectToAction("Index");
+            }
             return View();
         }
     }
