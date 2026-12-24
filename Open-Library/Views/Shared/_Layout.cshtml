@@ -27,11 +27,20 @@
                             Clients
                         </a>
                         <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="navbarDropdown">
-                            <li>@Html.ActionLink("All clients","Index", "Clients", new { area = "" }, new { @class = "dropdown-item" })</li>
+                            <li>@Html.ActionLink("All clients", "Index", "Clients", new { area = "" }, new { @class = "dropdown-item" })</li>
                             <li>@Html.ActionLink("Add client", "Add", "Clients", new { area = "" }, new { @class = "dropdown-item" })</li>
                         </ul>
                     </li>
 
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Books
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="navbarDropdown">
+                            <li>@Html.ActionLink("All books", "Index", "Books", new { area = "" }, new { @class = "dropdown-item" })</li>
+                            <li>@Html.ActionLink("Add book", "Add", "Books", new { area = "" }, new { @class = "dropdown-item" })</li>
+                        </ul>
+                    </li>
                 </ul>
             </div>
         </div>

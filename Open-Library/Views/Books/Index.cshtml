@@ -1,0 +1,42 @@
+﻿
+@{
+    ViewBag.Title = "Books";
+}
+<main>
+    <h2>@ViewBag.Title</h2>
+
+    <button id="btnAddBook" type="button" class="btn btn-outline-primary">Add Book</button>
+    
+    <table style="width:stretch" class="table">
+        <tr>
+            <th>Id</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Description</th>
+            <th>Created At</th>
+        </tr>
+        <tbody>
+            @foreach (var book in ViewBag.books)
+            {
+                <tr>
+                    <td>@book.Id</td>
+                    <td>@book.Title</td>
+                    <td>@book.Author</td>
+                    <td>@book.Description</td>
+                    <td>@book.CreatedAt</td>
+                </tr>
+            }
+    </table>
+
+
+</main>
+
+@section scripts {
+    <script>
+    $(function () {
+        $("#btnAddBook").on("click", function () {
+            window.location.href = '@Url.Action("Add", "Books")'
+        });
+    })
+    </script>
+}
