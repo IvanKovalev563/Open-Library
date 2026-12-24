@@ -24,14 +24,42 @@ namespace Open_Library.Repositories
             }
         }
 
+        public static Book GetBookById(int id)
+        {
+            var connectionString = ConfigurationManager.ConnectionStrings["OpenLibrary"].ConnectionString;
+            using (var db = new NpgsqlConnection(connectionString))
+            {
+                var book = db.QueryFirstOrDefault<Book>(
+                    "SELECT * FROM books WHERE id = @Id",
+                    new { Id = id }
+                );
+                return book;
+            }
+        }
+
         public static void AddBook(string Title, string Author, string Description)
         {
             var connectionString = ConfigurationManager.ConnectionStrings["OpenLibrary"].ConnectionString;
             using (var db = new NpgsqlConnection(connectionString))
             {
                 db.Execute(
-                    "INSERT INTO books (title, author, description) VALUES (@Title, @Author, @Description)",
+                    "INSERT INTO books (title, author, description) " +
+                    "VALUES (@Title, @Author, @Description)",
                     new { Title = Title, Author = Author, Description = Description }
+                );
+            }
+        }
+
+        public static void EditDescription(int id, string newDescription)
+        {
+            var connectionString = ConfigurationManager.ConnectionStrings["OpenLibrary"].ConnectionString;
+            using (var db = new NpgsqlConnection(connectionString))
+            {
+                db.Execute(
+                    "UPDATE books " +
+                    "SET description = @NewDescription " +
+                    "WHERE id = @Id",
+                    new { NewDescription = newDescription, Id = id }
                 );
             }
         }

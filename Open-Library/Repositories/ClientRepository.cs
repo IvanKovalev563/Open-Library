@@ -30,7 +30,8 @@ namespace Open_Library.Repositories
             using (var db = new NpgsqlConnection(connectionString))
             {
                 db.Execute(
-                    "INSERT INTO clients (full_name, phone, email) VALUES (@FullName, @Phone, @Email)",
+                    "INSERT INTO clients (full_name, phone, email) " +
+                    "VALUES (@FullName, @Phone, @Email)",
                     new { FullName = FullName, Phone = Phone, Email = Email }
                 );
             }

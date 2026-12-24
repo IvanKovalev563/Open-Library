@@ -33,5 +33,28 @@ namespace Open_Library.Controllers
             }
             return View();
         }
+
+        [HttpGet]
+        public ActionResult Edit(int id)
+        {
+            var book = BookRepository.GetBookById(id);
+            if (book == null)
+            {
+                return HttpNotFound();
+            }
+            return View(book);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Edit(int id, string Description)
+        {
+            if (ModelState.IsValid)
+            {
+                BookRepository.EditDescription(id, Description);
+                return RedirectToAction("Index");
+            }
+            return View();
+        }
     }
 }

@@ -7,7 +7,7 @@
 
     <button id="btnAddBook" type="button" class="btn btn-outline-primary">Add Book</button>
     
-    <table style="width:stretch" class="table">
+    <table style="width:stretch" class="table table-hover">
         <tr>
             <th>Id</th>
             <th>Title</th>
@@ -18,7 +18,7 @@
         <tbody>
             @foreach (var book in ViewBag.books)
             {
-                <tr>
+                <tr class="clickable-row", data-href="@Url.Action("Edit", "Books", new {id=book.Id})" style="cursor:pointer">
                     <td>@book.Id</td>
                     <td>@book.Title</td>
                     <td>@book.Author</td>
@@ -36,6 +36,10 @@
     $(function () {
         $("#btnAddBook").on("click", function () {
             window.location.href = '@Url.Action("Add", "Books")'
+        });
+
+        $(".clickable-row").on("click", function () {
+            window.location.href = $(this).data("href");
         });
     })
     </script>
