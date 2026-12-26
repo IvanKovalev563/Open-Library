@@ -10,10 +10,20 @@ namespace Open_Library.Controllers
 {
     public class LoansController : Controller
     {
+        private readonly ILoanRepository _loanRepository;
+        private readonly IClientRepository _clients;
+        private readonly IBookRepository _books;
+
+        public LoansController(ILoanRepository loanRepository, IClientRepository clients, IBookRepository books)
+        {
+            _loanRepository = loanRepository;
+            _clients = clients;
+            _books = books;
+        }
         // GET: Loans
         public ActionResult Index()
         {
-            var loans = Repositories.LoanRepository.GetLoanList();
+            var loans = _loanRepository.GetLoanList();
             return View(loans);
         }
 
@@ -21,9 +31,9 @@ namespace Open_Library.Controllers
         {
             var loanDetails = new LoanDetailsModel
             {
-                Loan = Repositories.LoanRepository.GetLoanById(id),
-                Client = Repositories.ClientRepository.GetClientById(Repositories.LoanRepository.GetLoanById(id).ClientId),
-                Book = Repositories.BookRepository.GetBookById(Repositories.LoanRepository.GetLoanById(id).BookId)
+                Loan = _loanRepository.GetLoanById(id),
+                Client = _clients.GetClientById(_loanRepository.GetLoanById(id).ClientId),
+                Book = _books.GetBookById(_loanRepository.GetLoanById(id).BookId)
             };
             return View(loanDetails);
         }
@@ -32,7 +42,7 @@ namespace Open_Library.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Return(int id)
         {
-            Repositories.LoanRepository.ReturnLoan(id);
+            _loanRepository.ReturnLoan(id);
             return RedirectToAction("Details", new { id = id });
         }
 
@@ -50,7 +60,7 @@ namespace Open_Library.Controllers
         {
             if (ModelState.IsValid)
             {
-                Repositories.LoanRepository.AddLoan(model.BookId, model.ClientId);
+                _loanRepository.AddLoan(model.BookId, model.ClientId);
                 return RedirectToAction("Index", "Loans");
             }
             FillLists(model);
@@ -59,13 +69,13 @@ namespace Open_Library.Controllers
 
         private void FillLists(CheckoutViewModel model)
         {
-            model.Clients = Repositories.ClientRepository.GetClients().Select(c => new SelectListItem
+            model.Clients = _clients.GetClients().Select(c => new SelectListItem
             {
                 Value = c.Id.ToString(),
                 Text = c.FullName
             });
 
-            model.Books = Repositories.BookRepository.GetBooks().Select(b => new SelectListItem
+            model.Books = _books.GetBooks().Select(b => new SelectListItem
             {
                 Value = b.Id.ToString(),
                 Text = b.Title

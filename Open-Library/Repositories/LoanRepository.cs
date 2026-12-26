@@ -9,10 +9,9 @@ using Open_Library.Models;
 
 namespace Open_Library.Repositories
 {
-
-    public class LoanRepository
+    public class LoanRepository : ILoanRepository
     {
-        public static List<Loan> GetLoans()
+        public List<Loan> GetLoans()
         {
             var connectionString = ConfigurationManager.ConnectionStrings["OpenLibrary"].ConnectionString;
             using (var db = new NpgsqlConnection(connectionString))
@@ -24,7 +23,7 @@ namespace Open_Library.Repositories
             }
         }
 
-        public static List<LoanListItem> GetLoanList()
+        public List<LoanListItem> GetLoanList()
         {
             var connectionString = ConfigurationManager.ConnectionStrings["OpenLibrary"].ConnectionString;
             using (var db = new NpgsqlConnection(connectionString))
@@ -42,7 +41,7 @@ namespace Open_Library.Repositories
             }
         }
 
-        public static Loan GetLoanById(int id)
+        public Loan GetLoanById(int id)
         {
             var connectionString = ConfigurationManager.ConnectionStrings["OpenLibrary"].ConnectionString;
             using (var db = new NpgsqlConnection(connectionString))
@@ -56,7 +55,7 @@ namespace Open_Library.Repositories
             }
         }
 
-        public static void AddLoan(int? BookId, int? ClientId)
+        public void AddLoan(int? BookId, int? ClientId)
         {
             var connectionString = ConfigurationManager.ConnectionStrings["OpenLibrary"].ConnectionString;
             using (var db = new NpgsqlConnection(connectionString))
@@ -69,7 +68,7 @@ namespace Open_Library.Repositories
             }
         }
 
-        public static void ReturnLoan(int loanId)
+        public void ReturnLoan(int loanId)
         {
             var connectionString = ConfigurationManager.ConnectionStrings["OpenLibrary"].ConnectionString;
             using (var db = new NpgsqlConnection(connectionString))

@@ -9,10 +9,17 @@ namespace Open_Library.Controllers
 {
     public class ClientsController : Controller
     {
+        private readonly IClientRepository _clients;
+
+        public ClientsController(IClientRepository clients)
+        {
+            _clients = clients;
+        }
+
         // GET: Clients
         public ActionResult Index()
         {
-            ViewBag.clients = ClientRepository.GetClients();
+            ViewBag.clients = _clients.GetClients();
             return View();
         }
 
@@ -28,7 +35,7 @@ namespace Open_Library.Controllers
         {
             if (ModelState.IsValid)
             {
-                ClientRepository.AddClient(FullName, Phone, Email);
+                _clients.AddClient(FullName, Phone, Email);
                 return RedirectToAction("Index");
             }
             return View();

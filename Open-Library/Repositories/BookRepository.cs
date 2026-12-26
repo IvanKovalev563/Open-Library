@@ -9,10 +9,9 @@ using Open_Library.Models;
 
 namespace Open_Library.Repositories
 {
-
-    public class BookRepository
+    public class BookRepository : IBookRepository
     {
-        public static List<Book> GetBooks()
+        public List<Book> GetBooks()
         {
             var connectionString = ConfigurationManager.ConnectionStrings["OpenLibrary"].ConnectionString;
             using (var db = new NpgsqlConnection(connectionString))
@@ -24,7 +23,7 @@ namespace Open_Library.Repositories
             }
         }
 
-        public static Book GetBookById(int id)
+        public Book GetBookById(int id)
         {
             var connectionString = ConfigurationManager.ConnectionStrings["OpenLibrary"].ConnectionString;
             using (var db = new NpgsqlConnection(connectionString))
@@ -37,7 +36,7 @@ namespace Open_Library.Repositories
             }
         }
 
-        public static void AddBook(string Title, string Author, string Description)
+        public void AddBook(string Title, string Author, string Description)
         {
             var connectionString = ConfigurationManager.ConnectionStrings["OpenLibrary"].ConnectionString;
             using (var db = new NpgsqlConnection(connectionString))
@@ -50,7 +49,7 @@ namespace Open_Library.Repositories
             }
         }
 
-        public static void EditDescription(int id, string newDescription)
+        public void EditDescription(int id, string newDescription)
         {
             var connectionString = ConfigurationManager.ConnectionStrings["OpenLibrary"].ConnectionString;
             using (var db = new NpgsqlConnection(connectionString))

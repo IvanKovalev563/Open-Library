@@ -9,10 +9,17 @@ namespace Open_Library.Controllers
 {
     public class BooksController : Controller
     {
+        private readonly IBookRepository _bookRepository;
+
+        public BooksController(IBookRepository bookRepository)
+        {
+            _bookRepository = bookRepository;
+        }
+
         // GET: Books
         public ActionResult Index()
         {
-            ViewBag.books = BookRepository.GetBooks();
+            ViewBag.books = _bookRepository.GetBooks();
             return View();
         }
 
@@ -28,7 +35,7 @@ namespace Open_Library.Controllers
         {
             if (ModelState.IsValid)
             {
-                BookRepository.AddBook(Title, Author, Description);
+                _bookRepository.AddBook(Title, Author, Description);
                 return RedirectToAction("Index");
             }
             return View();
@@ -37,7 +44,7 @@ namespace Open_Library.Controllers
         [HttpGet]
         public ActionResult Edit(int id)
         {
-            var book = BookRepository.GetBookById(id);
+            var book = _bookRepository.GetBookById(id);
             if (book == null)
             {
                 return HttpNotFound();
@@ -51,7 +58,7 @@ namespace Open_Library.Controllers
         {
             if (ModelState.IsValid)
             {
-                BookRepository.EditDescription(id, Description);
+                _bookRepository.EditDescription(id, Description);
                 return RedirectToAction("Index");
             }
             return View();

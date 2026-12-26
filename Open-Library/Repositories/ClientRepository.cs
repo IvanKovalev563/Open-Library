@@ -9,10 +9,9 @@ using Open_Library.Models;
 
 namespace Open_Library.Repositories
 {
-
-    public class ClientRepository
+    public class ClientRepository : IClientRepository
     {
-        public static List<Client> GetClients()
+        public List<Client> GetClients()
         {
             var connectionString = ConfigurationManager.ConnectionStrings["OpenLibrary"].ConnectionString;
             using (var db = new NpgsqlConnection(connectionString))
@@ -24,7 +23,7 @@ namespace Open_Library.Repositories
             }
         }
 
-        public static Client GetClientById(int id)
+        public Client GetClientById(int id)
         {
             var connectionString = ConfigurationManager.ConnectionStrings["OpenLibrary"].ConnectionString;
             using (var db = new NpgsqlConnection(connectionString))
@@ -39,7 +38,7 @@ namespace Open_Library.Repositories
             }
         }
 
-        public static void AddClient(string FullName, string Phone, string Email)
+        public void AddClient(string FullName, string Phone, string Email)
         {
             var connectionString = ConfigurationManager.ConnectionStrings["OpenLibrary"].ConnectionString;
             using (var db = new NpgsqlConnection(connectionString))

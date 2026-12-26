@@ -6,6 +6,7 @@ using System.Web.Mvc;
 using System.Web.Optimization;
 using System.Web.Routing;
 using Dapper;
+using Open_Library.App_Start;
 
 namespace Open_Library
 {
@@ -13,12 +14,13 @@ namespace Open_Library
     {
         protected void Application_Start()
         {
-            Dapper.DefaultTypeMap.MatchNamesWithUnderscores = true;
-
             AreaRegistration.RegisterAllAreas();
             FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
+
+            Dapper.DefaultTypeMap.MatchNamesWithUnderscores = true;
+            ContainerConfig.Register();
         }
     }
 }
