@@ -1,0 +1,74 @@
+﻿@model Open_Library.ViewModels.LoanDetailsModel
+@{
+    ViewBag.Title = "Details";
+}
+<style>
+    .details-row {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    .details-col {
+        flex: 1;
+        border: 1px solid #d0d7de; 
+        border-radius: 8px; 
+        padding: 16px; 
+        background-color: #ffffff; 
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); 
+    }
+
+    .details-center {
+        text-align: center;
+    }
+
+    .status-open {
+        color: #b45309;
+        font-weight: bold;
+    }
+
+    .status-returned {
+        color: #2e8b57;
+        font-weight: bold;
+    }
+</style>
+
+<h2>@ViewBag.Title</h2>
+
+<div class="details-row">
+
+    <div class="details-col">
+        <p><strong>@Model.Client.FullName</strong></p>
+        <p>@Model.Client.Phone</p>
+        <p>@Model.Client.Email</p>
+    </div>
+
+    <div class="details-col details-center">
+        @if (Model.Loan.ReturnedAt == null)
+        {
+            <span class="status-open">On loan</span>
+        }
+        else
+        {
+            <span class="status-returned">Returned</span>
+        }
+
+        @if (Model.Loan.ReturnedAt == null)
+        {
+            using (Html.BeginForm("Return", "Loans", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.Hidden("id", Model.Loan.Id)
+                <button type="submit" class="btn btn-outline-success">Return Book</button>
+            }
+        }
+    </div>
+
+    <div class="details-col">
+        <p><strong>@Model.Book.Title</strong></p>
+        <p>@Model.Book.Author</p>
+        <p class="description">@Model.Book.Description</p>
+    </div>
+
+
+</div>

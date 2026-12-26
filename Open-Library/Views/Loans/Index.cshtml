@@ -1,0 +1,46 @@
+﻿@model IEnumerable<Open_Library.Models.LoanListItem>
+@{
+    ViewBag.Title = "Book Checkouts & Returns";
+}
+<main>
+    <h2>@ViewBag.Title</h2>
+
+    <button id="btnAddLoan" type="button" class="btn btn-outline-primary" style="margin-top:10px; margin-bottom:10px">Add Checkout</button>
+
+    <table style="width:stretch" class="table table-hover">
+        <tr>
+            <th>Id</th>
+            <th>Book Title</th>
+            <th>Client Name</th>
+            <th>Loaned At</th>
+            <th>Returned At</th>
+        </tr>
+        <tbody>
+            @foreach (var loan in Model)
+            {
+                <tr class="clickable-row" , data-href="@Url.Action("Details", "Loans", new {id=loan.Id})" style="cursor:pointer">
+                    <td>@loan.Id</td>
+                    <td>@loan.BookTitle</td>
+                    <td>@loan.ClientName</td>
+                    <td>@loan.LoanedAt</td>
+                    <td>@loan.ReturnedAt</td>
+                </tr>
+            }
+    </table>
+
+
+</main>
+
+@section scripts {
+    <script>
+    $(function () {
+        $("#btnAddLoan").on("click", function () {
+            window.location.href = '@Url.Action("Add", "Loans")'
+        });
+
+        $(".clickable-row").on("click", function () {
+            window.location.href = $(this).data("href");
+        });
+    })
+    </script>
+}
