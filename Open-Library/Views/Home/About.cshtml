@@ -1,16 +1,20 @@
 ﻿@{
     ViewBag.Title = "About";
 }
-<main aria-labelledby="title">
-    <h2 id="title">@ViewBag.Title</h2>
 
-    <p>
-        Open Library is a web application for managing a library’s book
-        collection and loans.
-    </p>
-    <p>
-        Browse the book catalog, add books with author and description
-        information, and keep track of loans to library members. The
-        application also lets you view loan details and record returned books.
-    </p>
+<main aria-labelledby="title">
+    <section class="bg-light rounded-3 p-4 p-md-5 my-4">
+        <p class="text-primary text-uppercase fw-semibold mb-2">About Open Library</p>
+        <h2 id="title" class="display-5">Library management</h2>
+        <p class="lead">
+            Manage books, clients, checkouts, and returns in one place.
+        </p>
+
+        <hr class="my-4" />
+
+        <p>
+            Browse the catalog, register clients, create checkouts, and record
+            returned books.
+        </p>
+    </section>
 </main>
