@@ -3,5 +3,48 @@
 }
 
 <main>
+    <section class="bg-light rounded-3 p-4 p-md-5 my-4">
+        <h1 class="display-5">Open Library</h1>
+        <p class="lead">Manage books, clients, checkouts, and returns in one place.</p>
+        @Html.ActionLink("Browse books", "Index", "Books", null, new { @class = "btn btn-primary me-2" })
+        @Html.ActionLink("Create a checkout", "Add", "Loans", null, new { @class = "btn btn-outline-primary" })
+    </section>
 
+    <section aria-label="Library sections" class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="h4">Books</h2>
+                    <p>Browse the catalog or add a book.</p>
+                    @Html.ActionLink("View books", "Index", "Books")
+                    <span class="mx-1">·</span>
+                    @Html.ActionLink("Add a book", "Add", "Books")
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="h4">Clients</h2>
+                    <p>Manage the library’s clients.</p>
+                    @Html.ActionLink("View clients", "Index", "Clients")
+                    <span class="mx-1">·</span>
+                    @Html.ActionLink("Add a client", "Add", "Clients")
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="h4">Checkouts &amp; returns</h2>
+                    <p>Track borrowed books and record returns.</p>
+                    @Html.ActionLink("View checkouts", "Index", "Loans")
+                    <span class="mx-1">·</span>
+                    @Html.ActionLink("New checkout", "Add", "Loans")
+                </div>
+            </div>
+        </div>
+    </section>
 </main>
