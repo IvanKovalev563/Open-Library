@@ -58,7 +58,7 @@ Open Library is an ASP.NET MVC web application for managing a library's book cat
        WHERE returned_at IS NULL;
    ```
 
-5. Update the `OpenLibrary` connection string in `Open-Library/Web.config` with your PostgreSQL host, database, username, and password. Do not commit real credentials.
+5. In `Open-Library/Web.config`, update the `OpenLibrary` connection string for your PostgreSQL setup. Replace `your_password` with the password for the configured database user. Do not commit real credentials.
 6. Run the web application using IIS Express from Visual Studio.
 
 ## Main sections
