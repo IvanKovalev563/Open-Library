@@ -81,16 +81,16 @@ namespace Open_Library.Repositories
             }
         }
 
-        public bool TryReturn(int loanId)
+        public bool TryReturn(int LoanId)
         {
             var connectionString = ConfigurationManager.ConnectionStrings["OpenLibrary"].ConnectionString;
             const string sql = @"
             UPDATE loans
             SET returned_at = now()
-            WHERE book_id = @book_id AND returned_at IS NULL";
+            WHERE id = @LoanId AND returned_at IS NULL";
             using (var db = new NpgsqlConnection(connectionString))
             {
-                var affected = db.Execute(sql, new { book_id = loanId });
+                var affected = db.Execute(sql, new { LoanId });
                 return affected == 1;
             }
         }

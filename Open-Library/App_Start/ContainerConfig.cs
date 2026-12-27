@@ -7,6 +7,7 @@ using System.Web.Mvc;
 using Autofac;
 using Autofac.Integration.Mvc;
 using Open_Library.Repositories;
+using Open_Library.Services;
 
 
 namespace Open_Library.App_Start
@@ -24,6 +25,8 @@ namespace Open_Library.App_Start
             builder.RegisterType<ClientRepository>().As<IClientRepository>().InstancePerRequest();
             builder.RegisterType<BookRepository>().As<IBookRepository>().InstancePerRequest();
             builder.RegisterType<LoanRepository>().As<ILoanRepository>().InstancePerRequest();
+
+            builder.RegisterType<LoanService>().As<ILoanService>().InstancePerRequest();
 
             DependencyResolver.SetResolver(new AutofacDependencyResolver(builder.Build()));
         }

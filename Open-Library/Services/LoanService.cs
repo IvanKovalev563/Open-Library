@@ -1,5 +1,6 @@
 ﻿using Open_Library.Models;
 using Open_Library.Repositories;
+using Open_Library.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -35,23 +36,19 @@ namespace Open_Library.Services
         {
             if (_loans.GetLoanById(loanId) == null)
                 return OperationResult.Fail("Loan not found.");
+
             return _loans.TryReturn(loanId)
                 ? OperationResult.Ok()
                 : OperationResult.Fail("Failed to return loan.");
         }
 
-        public OperationResult DetailsLoan(int loanId)
+        public LoanDetailsModel DetailsLoan(int loanId)
         {
             var loan = _loans.GetLoanById(loanId);
             var client = _clients.GetClientById(loan.ClientId);
             var book = _books.GetBookById(loan.BookId);
 
-            if (loan == null)
-                return OperationResult.Fail("Loan not found.");
-            if (client == null || book == null)
-                return OperationResult.Fail("Client or Book not found.");
-
-            return OperationResult.Ok();
+            return new LoanDetailsModel { Loan = loan, Client = client, Book = book};
         }
 
         public IEnumerable<LoanListItem> GetLoans()
