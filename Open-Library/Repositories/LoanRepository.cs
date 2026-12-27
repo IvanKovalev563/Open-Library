@@ -55,28 +55,43 @@ namespace Open_Library.Repositories
             }
         }
 
-        public void AddLoan(int? BookId, int? ClientId)
+        public bool TryAdd(int? BookId, int? ClientId)
         {
             var connectionString = ConfigurationManager.ConnectionStrings["OpenLibrary"].ConnectionString;
-            using (var db = new NpgsqlConnection(connectionString))
+            const string sql = @"
+            INSERT INTO loans (book_id, client_id)
+            SELECT b.id, @ClientId
+            FROM books b
+            WHERE b.id = @BookId AND NOT EXISTS (
+                SELECT 1 FROM loans l
+                WHERE l.book_id = b.id AND l.returned_at IS NULL
+            )";
+            try
             {
-                db.Execute(
-                    "INSERT INTO loans (book_id, client_id, loaned_at) " +
-                    "VALUES (@BookId, @ClientId, @LoanedAt)",
-                    new { BookId = BookId, ClientId = ClientId, LoanedAt = DateTime.Now }
-                );
+                using (var db = new NpgsqlConnection(connectionString))
+                {
+                    var affected = db.Execute(sql, new { BookId, ClientId });
+                    return affected == 1;
+                }
+            }
+            catch (PostgresException ex)
+            when (ex.SqlState == PostgresErrorCodes.UniqueViolation)
+            {
+                return false;
             }
         }
 
-        public void ReturnLoan(int loanId)
+        public bool TryReturn(int loanId)
         {
             var connectionString = ConfigurationManager.ConnectionStrings["OpenLibrary"].ConnectionString;
+            const string sql = @"
+            UPDATE loans
+            SET returned_at = now()
+            WHERE book_id = @book_id AND returned_at IS NULL";
             using (var db = new NpgsqlConnection(connectionString))
             {
-                db.Execute(
-                    "UPDATE loans SET returned_at = @ReturnedAt WHERE id = @LoanId",
-                    new { ReturnedAt = DateTime.Now, LoanId = loanId }
-                );
+                var affected = db.Execute(sql, new { book_id = loanId });
+                return affected == 1;
             }
         }
     }

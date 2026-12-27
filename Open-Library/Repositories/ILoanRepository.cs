@@ -18,8 +18,10 @@ namespace Open_Library.Repositories
 
         Loan GetLoanById(int id);
 
-        void AddLoan(int? BookId, int? ClientId);
+        
 
-        void ReturnLoan(int loanId);
+        bool TryAdd(int? BookId, int? ClientId);
+
+        bool TryReturn(int loanId);
     }
 }

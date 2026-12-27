@@ -197,6 +197,9 @@
     <Compile Include="Repositories\ILoanRepository.cs" />
     <Compile Include="Repositories\LoanRepository.cs" />
     <Compile Include="Repositories\ClientRepository.cs" />
+    <Compile Include="Services\ILoanService.cs" />
+    <Compile Include="Services\LoanService.cs" />
+    <Compile Include="Services\OperationResult.cs" />
     <Compile Include="ViewModels\LoanDetailsModel.cs" />
     <Compile Include="ViewModels\CheckoutViewModel.cs" />
   </ItemGroup>
