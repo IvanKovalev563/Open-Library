@@ -1,12 +1,37 @@
 ﻿@{
     ViewBag.Title = "Contact";
 }
-<main aria-labelledby="title">
-    <h2 id="title">@ViewBag.Title.</h2>
-    <h3>@ViewBag.Message</h3>
 
-    <address>
-        <strong>Mail:</strong>   <a href="mailto:kovalev.ivan.a.563@gmail.com">kovalev.ivan.a.563@gmail.com</a><br />
-        <strong>Social media:</strong>   <a href="https://github.com/IvanKovalev563">GitHub</a>  |  <a href="https://www.linkedin.com/in/ivan-kovalev-2121b4427">LinkedIn</a>
-    </address>
+<main aria-labelledby="title">
+    <section class="bg-light rounded-3 p-4 p-md-5 my-4">
+        <p class="text-primary text-uppercase fw-semibold mb-2">Open Library</p>
+        <h1 id="title" class="display-5">Get in touch</h1>
+        <p class="lead mb-0">Questions or feedback? Find me using the links below.</p>
+    </section>
+
+    <section aria-label="Contact options" class="row g-3 mb-4">
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="h4">Email</h2>
+                    <p>Send me a message.</p>
+                    <a href="mailto:kovalev.ivan.a.563@gmail.com">
+                        kovalev.ivan.a.563@gmail.com
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="h4">Social media</h2>
+                    <p>Connect with me online.</p>
+                    <a href="https://github.com/IvanKovalev563">GitHub</a>
+                    <span class="mx-1">·</span>
+                    <a href="https://www.linkedin.com/in/ivan-kovalev-2121b4427">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+    </section>
 </main>
